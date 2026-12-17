@@ -94,7 +94,7 @@ These are **small, author-written sets, not a standard benchmark.** Treat the nu
 
 \* Not independent: the rules were written or tuned against these prompts. The first row is the honest estimate of how it handles attacks it wasn't written for.
 
-**It is a heuristic.** Novel phrasing, other languages (only some multilingual overrides are covered), and multi-turn attacks can slip through. Use it as a cheap filter in a layered defense, not as a security boundary. Run `npm run bench` to reproduce the numbers.
+**Heuristic based detection**, Novel phrasing, other languages (only some multilingual overrides are covered), and multi-turn attacks can slip through. Use it as a cheap filter in a layered defense, not as a security boundary. Run `npm run bench` to reproduce the numbers.
 
 ## Project layout
 
