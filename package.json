@@ -1,0 +1,19 @@
+{
+  "name": "breakpoint-classifier",
+  "version": "2.1.0",
+  "description": "Fast, rule-based (no LLM) prompt-injection and jailbreak classifier with PII scrubbing.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "bench": "tsx scripts/bench.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^5.1.0"
+  }
+}

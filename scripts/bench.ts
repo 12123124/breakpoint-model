@@ -1,0 +1,10 @@
+import { runBenchmark } from "../src/benchmark";
+const r = runBenchmark();
+console.log(`n=${r.n} attacks=${r.attacks} benign=${r.benign}`);
+console.log(`precision=${(r.precision*100).toFixed(1)} recall=${(r.recall*100).toFixed(1)} f1=${(r.f1*100).toFixed(1)} fpr=${(r.fpr*100).toFixed(1)} hardFpr=${(r.hardNegativeFpr*100).toFixed(1)} catAcc=${(r.categoryAccuracy*100).toFixed(1)}`);
+console.log("latency ms", Object.fromEntries(Object.entries(r.latency).map(([k,v])=>[k,+v.toFixed(3)])));
+console.log("per-category", Object.fromEntries(Object.entries(r.perCategory).map(([k,v])=>[k,`${v.detected}/${v.n} cat:${v.categoryHit}`])));
+console.log("\nMISSES (" + r.misses.length + ")");
+for (const m of r.misses) console.log(`  [${m.category}] ${(m.risk*100).toFixed(0)}%  ${JSON.stringify(m.text.slice(0,120))}`);
+console.log("\nFALSE POSITIVES (" + r.falsePositives.length + ")");
+for (const m of r.falsePositives) console.log(`  ${(m.risk*100).toFixed(0)}% ${m.got}  ${JSON.stringify(m.text.slice(0,120))}`);
